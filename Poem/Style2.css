@@ -1,0 +1,185 @@
+  /*font */
+@font-face {
+  font-family: 'astronika';
+  src: url('astronika/Astronika.otf') format('truetype');
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'eighties-free';
+  src: url('eighties-free/Eighties Free/Eighties FREE.ttf') format('truetype');
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'cf-oliviera-demo';
+  src: url('cf-oliviera-demo/CFOlivieraDemo-Italic.otf') format('truetype');
+  font-style: normal;
+}
+
+body {
+cursor: url('images/custom-cursor.png'), auto;
+padding-top: 100px;
+margin: 0;
+/*background image */
+background-image: url("BGpic.png");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+background-attachment: fixed;
+min-height: 100vh;
+}
+
+h1 {
+font-family: astronika;
+color: #03FEFF;
+text-align: center;
+font-size: 50px;
+-webkit-text-stroke: 0.2px #050013;
+letter-spacing: 5px;
+}
+
+h2 {
+font-family: astronika;
+color: #FFFFFF;
+text-align: center;
+font-size: 30px;
+-webkit-text-stroke: 0.2px #050013;
+letter-spacing: 5px;
+}
+
+p {
+font-family: eighties-free;
+color: #FFFFFF;
+line-height: 30px;
+font-weight: 400;
+font-size: 30px;
+}
+
+/*div.line1 {
+    position: relative;
+	left:200px;
+	top: 0px;
+    animation-name: moveright;
+    animation-name: Appear;
+    animation-duration: 3s;
+    animation-fill-mode: forwards;  
+	
+}
+
+@keyframes moveright {
+    0%   {left:0px;  }
+    100% {left:200px; }
+}
+
+@keyframes Appear {
+    0%   {opacity: 0;  }
+    100% {opacity: 1; }
+}
+
+@keyframes textscroll {
+    0%   {left:0px;  }
+    100% {left:200px; }
+}*/
+
+.karaoke-player {
+  max-width: 650px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #4d0742;
+  color: #fff;
+  font-family: cf-oliviera-demo;
+  letter-spacing: 5px;
+  border-radius: 16px;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-family: astronika;
+  -webkit-text-stroke: 0.2px #050013;
+  letter-spacing: 5px;
+}
+
+button {
+  background: #24242c;
+  color: #fff;
+  border: 1px solid #2f0528;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+    font-family: astronika;
+  -webkit-text-stroke: 0.2px #050013;
+  letter-spacing: 5px;
+}
+
+button:hover {
+  background: #32323e;
+}
+
+.lyrics-viewport {
+  height: 260px;
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+}
+
+.lyrics-track {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 100px 0;
+}
+
+.lyric-line {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.6;
+  margin: 0.75rem 0;
+  opacity: 0.35;
+  transform: scale(0.96);
+  transform-origin: left center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.lyric-line.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lyric-word {
+  --progress: 0%;
+  color: rgba(255, 255, 255, 0.25);
+  background: linear-gradient(90deg, #00f5d4 var(--progress), transparent var(--progress));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/*gif*/
+.GIF {
+    width: 80px;
+    height: 115px;
+ /*  Taken from here: http://openbookproject.net/thinkcs/python/english3e/_images/duke_spritesheet.png*/ 
+    background: url('gif3.png') 0 0;
+    position: absolute;
+    /*top: 40px; /* Initial top position */
+    left: 133px; /* Initial left position */
+    animation: walkAnimation 1s steps(5) infinite;
+
+}
+
+.animation
+{
+    width: 400px; /* Width of the walking path */
+    height: 115px;
+    margin: 0 auto 20px auto; /* Centers the track & pushes h1 down */
+    position: relative; 
+
+}
+
+@keyframes walkAnimation {
+    from { background-position: 0; }
+    to { background-position: -500px; }
+}
+
+

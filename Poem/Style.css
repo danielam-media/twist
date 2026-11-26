@@ -1,0 +1,24 @@
+.container {
+  display: grid;
+  place-items: center;
+  height: 100vh; /* Full viewport height */
+}
+
+.button {
+  background-color: #c40000;
+  border: none;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 50px;
+  margin: 4px 2px;
+  border-radius: 50%;  
+  width: 160px;
+  height: 160px;
+  align-items: center;
+}
+.button a {
+    color: white;
+}
