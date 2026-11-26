@@ -18,7 +18,7 @@
 }
 
 body {
-cursor: url('images/custom-cursor.png'), auto;
+cursor: url('cursor.png'), auto;
 padding-top: 100px;
 margin: 0;
 /*background image */
