@@ -149,7 +149,7 @@ const rawLyrics = [
 ];
 
 // Automatically divide each line's duration proportionally across its words
-const lyricsData = rawLyrics.map(([start, end, text, color = "#ffffff", font = "sans-serif"]) => {  const words = text.split(/\s+/);
+const lyricsData = rawLyrics.map(([start, end, text, color = "#ffffff", font = "sans-serif"]) => {
   const words = text.split(/\s+/);
   const totalChars = words.reduce((sum, w) => sum + w.length, 0);
   const lineDuration = end - start;
