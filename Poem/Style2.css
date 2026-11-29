@@ -162,7 +162,7 @@ button:hover {
 .lyric-word {
   --progress: 0%;
   color: rgba(255, 255, 255, 0.25);
-  background: linear-gradient(90deg, #00f5d4 var(--progress), transparent var(--progress));
+  background: linear-gradient(90deg, var(--line-color, #00f5d4) var(--progress), transparent var(--progress));
   -webkit-background-clip: text;
   background-clip: text;
 }
