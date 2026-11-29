@@ -39,14 +39,6 @@ You wouldn't get this from any other guy
 </section>-->
 
 <div class="karaoke-player">
-  <!-- Uncomment this later when you have your audio file -->
-  <!-- <audio id="song" controls src="your-song.mp3"></audio> -->
-
-  <div class="controls">
-    <button id="toggle-btn">Pause</button>
-    <button id="restart-btn">Restart</button>
-  </div>
-
   <div class="lyrics-viewport">
     <div class="lyrics-track" id="lyrics-track"></div>
   </div>
@@ -59,101 +51,101 @@ You wouldn't get this from any other guy
 // Format: [lineStartSeconds, lineEndSeconds, "Lyric line text"]
 const rawLyrics = [
   // Verse 1 (Starts at 0:18 after the drum & synth intro)
-  [18.6, 22.4, "We're no strangers to love"],
-  [22.8, 26.8, "You know the rules and so do I"],
-  [27.0, 31.0, "A full commitment's what I'm thinking of"],
-  [31.2, 35.1, "You wouldn't get this from any other guy"],
+  [18.6, 22.4, "We're no strangers to love", "#E412C0", "'Verdana', serif"], /*V*/
+  [22.8, 26.8, "You know the rules and so do I", "#B43DC3", "'Courier New', serif"],/*V*/
+  [27.0, 31.0, "A full commitment's what I'm thinking of", "#6492DE", "'Lucida Handwriting', serif"],/*V*/
+  [31.2, 35.1, "You wouldn't get this from any other guy", "#21DCF4", "'Copperplate', serif"],/*V*/
 
   // Pre-Chorus 1
-  [35.4, 39.8, "I just wanna tell you how I'm feeling"],
-  [40.4, 43.0, "Gotta make you understand"],
+  [35.4, 39.8, "I just wanna tell you how I'm feeling", "#E412C0", "'Verdana', serif"],/*V*/
+  [40.4, 43.0, "Gotta make you understand", "#B43DC3", "'Courier New', serif"],/*V*/
 
   // Chorus 1
-  [43.2, 45.2, "Never gonna give you up"],
-  [45.3, 47.3, "Never gonna let you down"],
-  [47.4, 49.4, "Never gonna run around"],
-  [49.5, 51.3, "and desert you"],
-  [51.6, 53.6, "Never gonna make you cry"],
-  [53.7, 55.7, "Never gonna say goodbye"],
-  [55.8, 57.8, "Never gonna tell a lie"],
-  [57.9, 59.8, "and hurt you"],
+  [43.2, 45.2, "Never gonna give you up", "#E412C0", "'Verdana', serif"],/*V*/
+  [45.3, 47.3, "Never gonna let you down", "#B43DC3", "'Courier New', serif"],/*V*/
+  [47.4, 49.4, "Never gonna run around", "#6492DE", "'Lucida Handwriting', serif"],/*V*/
+  [49.5, 51.3, "and desert you", "#21DCF4", "'Copperplate', serif"],/*V*/
+  [51.6, 53.6, "Never gonna make you cry", "#E412C0", "'Verdana', serif"],/*V*/
+  [53.7, 55.7, "Never gonna say goodbye", "#B43DC3", "'Courier New', serif"],/*V*/
+  [55.8, 57.8, "Never gonna tell a lie", "#6492DE", "'Lucida Handwriting', serif"],/*V*/
+  [57.9, 59.8, "and hurt you", "#21DCF4", "'Copperplate', serif"],/*V*/
 
   // Verse 2
-  [60.8, 62.9, "We've known each other"],
-  [63.0, 64.9, "for so long"],
-  [65.1, 69.1, "Your heart's been aching, but you're too shy to say it"],
-  [69.3, 73.3, "Inside, we both know what's been going on"],
-  [73.5, 77.5, "We know the game, and we're gonna play it"],
+  [60.8, 62.9, "We've known each other", "#E412C0", "'Verdana', serif"],/*V*/
+  [63.0, 64.9, "for so long", "#B43DC3", "'Courier New', serif"],/*V*/
+  [65.1, 69.1, "Your heart's been aching, but you're too shy to say it", "#6492DE", "'Lucida Handwriting', serif"],/*V*/
+  [69.3, 73.3, "Inside, we both know what's been going on", "#21DCF4", "'Copperplate', serif"],/*V*/
+  [73.5, 77.5, "We know the game, and we're gonna play it", "#E412C0", "'Verdana', serif"],/*V*/
 
   // Pre-Chorus 2
-  [77.8, 82.1, "And if you ask me how I'm feeling"],
-  [82.5, 85.3, "Don't tell me you're too blind to see"],
+  [77.8, 82.1, "And if you ask me how I'm feeling", "#E412C0"],/*V*/
+  [82.5, 85.3, "Don't tell me you're too blind to see", "#B43DC3"],/*V*/
 
   // Chorus 2
-  [85.5, 87.5, "Never gonna give you up"],
-  [87.6, 89.6, "Never gonna let you down"],
-  [89.7, 93.6, "Never gonna run around and desert you"],
-  [93.9, 95.9, "Never gonna make you cry"],
-  [96.0, 98.0, "Never gonna say goodbye"],
-  [98.1, 102.0, "Never gonna tell a lie and hurt you"],
+  [85.5, 87.5, "Never gonna give you up", "#E412C0"],/*V*/
+  [87.6, 89.6, "Never gonna let you down", "#B43DC3"],/*V*/
+  [89.7, 93.6, "Never gonna run around and desert you", "#6492DE"],/*V*/
+  [93.9, 95.9, "Never gonna make you cry", "#21DCF4"],/*V*/
+  [96.0, 98.0, "Never gonna say goodbye", "#E412C0"],/*V*/
+  [98.1, 102.0, "Never gonna tell a lie and hurt you", "#B43DC3"],/*V*/
 
   // Chorus 3
-  [102.4, 104.4, "Never gonna give you up"],
-  [104.5, 106.5, "Never gonna let you down"],
-  [106.6, 110.5, "Never gonna run around and desert you"],
-  [110.8, 112.8, "Never gonna make you cry"],
-  [112.9, 114.9, "Never gonna say goodbye"],
-  [115.0, 118.9, "Never gonna tell a lie and hurt you"],
+  [102.4, 104.4, "Never gonna give you up", "#E412C0"],/*V*/
+  [104.5, 106.5, "Never gonna let you down", "#B43DC3"],/*V*/
+  [106.6, 110.5, "Never gonna run around and desert you", "#6492DE"],/*V*/
+  [110.8, 112.8, "Never gonna make you cry", "#21DCF4"],/*V*/
+  [112.9, 114.9, "Never gonna say goodbye", "#E412C0"],/*V*/
+  [115.0, 118.9, "Never gonna tell a lie and hurt you", "#B43DC3"],/*V*/
 
   // Bridge
-  [119.5, 123.3, "Ooh (Give you up)"],
-  [123.6, 127.5, "Ooh-ooh (Give you up)"],
-  [128.0, 130.6, "Ooh (Never gonna give, never gonna give)"],
-  [130.7, 131.8, "Give you up"],
-  [132.2, 134.8, "Ooh-ooh (Never gonna give, never gonna give)"],
-  [134.9, 136.0, "Give you up"],
+  [119.5, 123.3, "Ooh (Give you up)", "#E412C0"],/*V*/
+  [123.6, 127.5, "Ooh-ooh (Give you up)", "#B43DC3"],/*V*/
+  [128.0, 130.6, "Ooh (Never gonna give, never gonna give)", "#6492DE"],/*V*/
+  [130.7, 131.8, "Give you up", "#21DCF4"],/*V*/
+  [132.2, 134.8, "Ooh-ooh (Never gonna give, never gonna give)", "#E412C0"],/*V*/
+  [134.9, 136.0, "Give you up", "#B43DC3"],/*V*/
 
   // Verse 3
-  [136.8, 140.8, "We've known each other for so long"],
-  [141.1, 145.1, "Your heart's been aching, but you're too shy to say it"],
-  [145.3, 149.3, "Inside, we both know what's been going on"],
-  [149.5, 153.5, "We know the game, and we're gonna play it"],
+  [136.8, 140.8, "We've known each other for so long", "#E412C0"],/*V*/
+  [141.1, 145.1, "Your heart's been aching, but you're too shy to say it", "#B43DC3"],/*V*/
+  [145.3, 149.3, "Inside, we both know what's been going on", "#6492DE"],/*V*/
+  [149.5, 153.5, "We know the game, and we're gonna play it", "#21DCF4"],/*V*/
 
   // Pre-Chorus 3
-  [153.8, 158.1, "I just wanna tell you how I'm feeling"],
-  [158.6, 161.3, "Gotta make you understand"],
+  [153.8, 158.1, "I just wanna tell you how I'm feeling", "#E412C0"],/*V*/
+  [158.6, 161.3, "Gotta make you understand", "#B43DC3"],/*V*/
 
   // Chorus 4
-  [161.5, 163.5, "Never gonna give you up"],
-  [163.6, 165.6, "Never gonna let you down"],
-  [165.7, 169.6, "Never gonna run around and desert you"],
-  [169.9, 171.9, "Never gonna make you cry"],
-  [172.0, 174.0, "Never gonna say goodbye"],
-  [174.1, 178.0, "Never gonna tell a lie and hurt you"],
+  [161.5, 163.5, "Never gonna give you up", "#E412C0"],/*V*/
+  [163.6, 165.6, "Never gonna let you down", "#B43DC3"],/*V*/
+  [165.7, 169.6, "Never gonna run around and desert you", "#6492DE"],/*V*/
+  [169.9, 171.9, "Never gonna make you cry", "#21DCF4"],/*V*/
+  [172.0, 174.0, "Never gonna say goodbye", "#E412C0"],/*V*/
+  [174.1, 178.0, "Never gonna tell a lie and hurt you", "#B43DC3"],/*V*/
 
   // Chorus 5
-  [178.4, 180.4, "Never gonna give you up"],
-  [180.5, 182.5, "Never gonna let you down"],
-  [182.6, 186.5, "Never gonna run around and desert you"],
-  [186.8, 188.8, "Never gonna make you cry"],
-  [188.9, 190.9, "Never gonna say goodbye"],
-  [191.0, 194.9, "Never gonna tell a lie and hurt you"],
+  [178.4, 180.4, "Never gonna give you up", "#E412C0"],/*V*/
+  [180.5, 182.5, "Never gonna let you down", "#B43DC3"],/*V*/
+  [182.6, 186.5, "Never gonna run around and desert you", "#6492DE"],/*V*/
+  [186.8, 188.8, "Never gonna make you cry", "#21DCF4"],/*V*/
+  [188.9, 190.9, "Never gonna say goodbye", "#E412C0"],/*V*/
+  [191.0, 194.9, "Never gonna tell a lie and hurt you", "#B43DC3"],/*V*/
 
   // Chorus 6 (Outro)
-  [195.3, 197.3, "Never gonna give you up"],
-  [197.4, 199.4, "Never gonna let you down"],
-  [199.5, 203.4, "Never gonna run around and desert you"],
-  [203.7, 205.7, "Never gonna make you cry"],
-  [205.8, 207.8, "Never gonna say goodbye"],
-  [207.9, 211.8, "Never gonna tell a lie and hurt you"],
+  [195.3, 197.3, "Never gonna give you up", "#E412C0"],/*V*/
+  [197.4, 199.4, "Never gonna let you down", "#B43DC3"],/*V*/
+  [199.5, 203.4, "Never gonna run around and desert you", "#6492DE"],/*V*/
+  [203.7, 205.7, "Never gonna make you cry", "#21DCF4"],/*V*/
+  [205.8, 207.8, "Never gonna say goodbye", "#E412C0"],/*V*/
+  [207.9, 211.8, "Never gonna tell a lie and hurt you", "#B43DC3"],/*V*/
 
   // Chorus 7 (Fade Out)
-  [212.2, 214.2, "Never gonna give you up"],
-  [214.3, 216.3, "Never gonna let you down"],
-  [216.4, 220.3, "Never gonna run around and desert you"],
-  [220.6, 222.6, "Never gonna make you cry"],
-  [222.7, 224.7, "Never gonna say goodbye"],
-  [224.8, 228.7, "Never gonna tell a lie and hurt you"]
+  [212.2, 214.2, "Never gonna give you up", "#E412C0"],/*V*/
+  [214.3, 216.3, "Never gonna let you down", "#B43DC3"],/*V*/
+  [216.4, 220.3, "Never gonna run around and desert you", "#6492DE"],/*V*/
+  [220.6, 222.6, "Never gonna make you cry", "#21DCF4"],/*V*/
+  [222.7, 224.7, "Never gonna say goodbye", "#E412C0"],/*V*/
+  [224.8, 228.7, "Never gonna tell a lie and hurt you", "#B43DC3"]/*V*/
 ];
 
 // Automatically divide each line's duration proportionally across its words
