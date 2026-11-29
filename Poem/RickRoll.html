@@ -150,6 +150,7 @@ const rawLyrics = [
 
 // Automatically divide each line's duration proportionally across its words
 const lyricsData = rawLyrics.map(([start, end, text, color = "#ffffff", font = "sans-serif"]) => {  const words = text.split(/\s+/);
+  const words = text.split(/\s+/);
   const totalChars = words.reduce((sum, w) => sum + w.length, 0);
   const lineDuration = end - start;
   let cursor = start;
@@ -165,7 +166,7 @@ const lyricsData = rawLyrics.map(([start, end, text, color = "#ffffff", font = "
     return obj;
   });
 
-  return { start, end, words: wordObjects };
+  return { start, end, color, font, words: wordObjects };
 });
 
 const track = document.getElementById("lyrics-track");
@@ -175,6 +176,8 @@ const track = document.getElementById("lyrics-track");
 const lineElements = lyricsData.map((line) => {
   const lineEl = document.createElement("div");
   lineEl.className = "lyric-line";
+  lineEl.style.setProperty("--line-color", line.color);
+  lineEl.style.fontFamily = line.font;
 
   const wordEls = line.words.map((word) => {
     const span = document.createElement("span");
@@ -231,15 +234,12 @@ function syncKaraoke(now) {
         const progress = ((currentTime - word.start) / (word.end - word.start)) * 100;
         word.el.style.setProperty("--progress", `${progress}%`);
       }
-    });
+  });
   });
 
   requestAnimationFrame(syncKaraoke);
 }
-
-
-});
-
+  
 requestAnimationFrame(syncKaraoke);
 
 </script>
