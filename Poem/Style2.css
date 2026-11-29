@@ -12,6 +12,18 @@
 }
 
 @font-face {
+  font-family: 'quick-shifter';
+  src: url('quick-shifter/QuickShifter-Personal-Use-Only.ttf') format('truetype');
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'magnuvo-demo';
+  src: url('magnuvo-demo/MagnuvoDemo-Bold.otf') format('truetype');
+  font-style: normal;
+}
+
+@font-face {
   font-family: 'cf-oliviera-demo';
   src: url('cf-oliviera-demo/CFOlivieraDemo-Italic.otf') format('truetype');
   font-style: normal;
@@ -31,7 +43,7 @@ min-height: 100vh;
 }
 
 h1 {
-font-family: astronika;
+font-family: quick-shifter;
 color: #03FEFF;
 text-align: center;
 font-size: 50px;
@@ -40,7 +52,7 @@ letter-spacing: 5px;
 }
 
 h2 {
-font-family: astronika;
+font-family: magnuvo-demo;
 color: #FFFFFF;
 text-align: center;
 font-size: 30px;
