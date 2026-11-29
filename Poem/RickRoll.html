@@ -169,8 +169,7 @@ const lyricsData = rawLyrics.map(([start, end, text, color = "#ffffff", font = "
 });
 
 const track = document.getElementById("lyrics-track");
-const toggleBtn = document.getElementById("toggle-btn");
-const restartBtn = document.getElementById("restart-btn");
+
 
 // Render DOM elements
 const lineElements = lyricsData.map((line) => {
@@ -238,15 +237,7 @@ function syncKaraoke(now) {
   requestAnimationFrame(syncKaraoke);
 }
 
-toggleBtn.addEventListener("click", () => {
-  isPlaying = !isPlaying;
-  lastFrameTime = performance.now();
-  toggleBtn.textContent = isPlaying ? "Pause" : "Play";
-});
 
-restartBtn.addEventListener("click", () => {
-  elapsedTime = START_OFFSET;
-  track.style.transform = "translateY(0px)";
 });
 
 requestAnimationFrame(syncKaraoke);
