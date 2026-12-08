@@ -189,6 +189,14 @@ button:hover {
 
 }
 
+#animationcontainer {
+  width: 400px;  
+  height: 115px; 
+  margin: 0 auto 20px auto; /* Centers the track & pushes h1 down */
+  position: relative;
+  will-change: transform;
+}
+
 @keyframes walkAnimation {
     from { background-position: 0; }
     to { background-position: -500px; }
