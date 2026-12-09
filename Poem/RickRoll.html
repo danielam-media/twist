@@ -50,6 +50,35 @@ You wouldn't get this from any other guy
 
 <!--javascript-->
 <script>
+/*gif movement animation*/
+  const container = document.getElementById('animationcontainer');
+
+let position = 0;
+let direction = 1;       // 1 = right, -1 = left
+const speed = 2;         // Pixels per frame (adjust for faster/slower)
+const maxDistance = 150; // Moves 150px from its starting position
+
+function moveContainer() {
+  position += speed * direction;
+
+  // Reverse direction at 150px and 0px
+  if (position >= maxDistance) {
+    position = maxDistance;
+    direction = -1;
+  } else if (position <= 0) {
+    position = -maxDistance;;
+    direction = 1;
+  }
+
+  container.style.transform = `translateX(${position}px)`;
+
+  requestAnimationFrame(moveContainer);
+}
+
+// Start the animation
+requestAnimationFrame(moveContainer);
+
+
 // Timed to Rick Astley - "Never Gonna Give You Up" (113 BPM)
 // Format: [lineStartSeconds, lineEndSeconds, "Lyric line text"]
 const rawLyrics = [
