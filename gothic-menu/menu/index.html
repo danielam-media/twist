@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TEXT: browser tab title -->
+  <title>Game Name</title>
+  <!-- FONTS: title (Cinzel Decorative) + UI (Cormorant Garamond) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- BACKGROUND IMAGE: swap assets/background.jpg -->
+  <div class="bg" style="background-image:url('assets/background.jpg')"></div>
+  <!-- AMBIENT: petals and dust (drawn by script.js) -->
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <!-- AMBIENT: candlelight vignette -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- STAGE: fixed 16:9 area, same proportions as your 2576x1449 art -->
+  <main class="stage">
+    <!-- LIGHT RAYS behind the circle -->
+    <div class="rays layer" aria-hidden="true"></div>
+
+    <!-- MENU BUTTONS -->
+    <nav id="menu" aria-label="Main menu" inert>
+      <!-- BUTTON: Settings. IMAGE: assets/button.png | TEXT below -->
+      <button class="menu-btn" data-action="settings" style="--x:1150;--y:360;--r:-15deg;--w:680;--d:0s">
+        <img src="assets/button.png" alt=""><span class="label">Settings</span><span class="hit"></span>
+      </button>
+      <!-- BUTTON: Story. IMAGE: assets/button.png (or btn-story.png) | TEXT below -->
+      <button class="menu-btn" data-action="story" style="--x:1320;--y:535;--r:-14deg;--w:740;--d:.18s">
+        <img src="assets/button.png" alt=""><span class="label">Story</span><span class="hit"></span>
+      </button>
+      <!-- BUTTON: Play Game. IMAGE: assets/button.png (or btn-play.png) | TEXT below -->
+      <button class="menu-btn primary" data-action="play" style="--x:1430;--y:735;--r:-13deg;--w:940;--d:.36s">
+        <img src="assets/button.png" alt=""><span class="label">Play Game</span><span class="hit"></span>
+      </button>
+      <!-- BUTTON: Characters. IMAGE: assets/button.png (or btn-characters.png) | TEXT below -->
+      <button class="menu-btn" data-action="characters" style="--x:1340;--y:955;--r:-12deg;--w:790;--d:.54s">
+        <img src="assets/button.png" alt=""><span class="label">Characters</span><span class="hit"></span>
+      </button>
+    </nav>
+
+    <!-- PORTRAIT: circle, frame and characters move together -->
+    <div class="portrait layer" aria-hidden="true">
+      <!-- CIRCLE BACKING: pink crescent, drawn in CSS -->
+      <div class="disk"></div>
+      <!-- FRAME IMAGE: swap assets/circle.png -->
+      <img class="frame" src="assets/circle.png" alt="">
+      <!-- CHARACTERS IMAGE: swap assets/characters.png (full 16:9 canvas, transparent) -->
+      <img class="characters layer" src="assets/characters.png" alt="">
+    </div>
+
+    <!-- LOGO: when your logo is ready, replace the <h1> contents with:
+         <img src="assets/logo.png" alt="Game Name"> -->
+    <header class="logo">
+      <!-- TEXT: game title -->
+      <h1><span>Game</span><span>Name</span></h1>
+      <!-- TEXT: subtitle -->
+      <p>Some loves outlive the night</p>
+    </header>
+
+    <!-- SECONDARY LINKS (not in your sketch; delete if unwanted) -->
+    <div class="extras">
+      <!-- LINK: Continue / Load -->
+      <button data-action="continue">Continue</button>
+      <!-- LINK: Credits -->
+      <button data-action="credits">Credits</button>
+    </div>
+  </main>
+
+  <!-- MODAL: Settings -->
+  <dialog id="dlg-settings">
+    <form method="dialog">
+      <h2>Settings</h2>
+      <!-- SETTING: music volume -->
+      <label>Music <input type="range" id="musicVol" value="60"></label>
+      <!-- SETTING: sound effects volume -->
+      <label>Effects <input type="range" id="sfxVol" value="70"></label>
+      <button>Close</button>
+    </form>
+  </dialog>
+
+  <!-- MODAL: Credits -->
+  <dialog id="dlg-credits">
+    <form method="dialog">
+      <h2>Credits</h2>
+      <!-- TEXT: credits -->
+      <p>Art: your name<br>Story: your name<br>Code: your name</p>
+      <button>Close</button>
+    </form>
+  </dialog>
+
+  <!-- MODAL: shared placeholder (Play, Story, Characters, Continue) -->
+  <dialog id="dlg-info">
+    <form method="dialog">
+      <h2 id="infoTitle"></h2>
+      <p id="infoText"></p>
+      <button>Close</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
