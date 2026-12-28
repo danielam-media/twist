@@ -1,0 +1,159 @@
+/* ===== THEME ===== */
+:root{
+  --wine:#3b181b; --crimson:#8e1f2b; --rose:#ffb8ba; --gold:#d8b46a; --ivory:#f6e9dc;
+  --title:'Cinzel Decorative',serif; --ui:'Cormorant Garamond',Georgia,serif;
+  --px:0; --py:0;   /* mouse parallax, set by script.js */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--wine);color:var(--ivory);font-family:var(--ui)}
+
+/* BACKGROUND (castle) */
+.bg{position:fixed;inset:-2%;background:center/cover;
+  transform:translate(calc(var(--px)*-14px),calc(var(--py)*-10px))}
+.bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(rgba(35,6,12,.45),rgba(35,6,12,.55))}
+#ambient{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+/* CANDLE VIGNETTE */
+.vignette{position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse at 32% 55%,rgba(255,170,90,.10),transparent 40%,rgba(12,0,4,.8));
+  animation:flicker 5s infinite}
+@keyframes flicker{0%,100%{opacity:.9}23%{opacity:1}27%{opacity:.84}55%{opacity:.97}71%{opacity:.87}}
+
+/* STAGE: --u = one pixel of your 2576px-wide artwork */
+.stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:size;
+  --u:calc(100cqw / 2576)}
+.layer{position:absolute;inset:0;pointer-events:none}
+
+/* PORTRAIT: circle, frame, characters */
+.portrait{z-index:2;translate:calc(var(--px)*10px) calc(var(--py)*7px)}
+.disk,.frame{position:absolute;opacity:0;scale:.9;
+  transition:opacity 1.8s ease,scale 2.2s cubic-bezier(.2,.7,.2,1)}
+.disk{left:calc(263*var(--u));top:calc(356*var(--u));width:calc(910*var(--u));height:calc(910*var(--u));
+  border-radius:50%;background:var(--wine);
+  box-shadow:inset calc(90*var(--u)) calc(70*var(--u)) calc(4*var(--u)) calc(-12*var(--u)) var(--rose),
+    inset calc(-50*var(--u)) calc(-90*var(--u)) calc(4*var(--u)) calc(-12*var(--u)) var(--rose),
+    0 0 calc(90*var(--u)) rgba(10,0,3,.8)}
+.frame{left:calc(111*var(--u));top:calc(204*var(--u));width:calc(1214*var(--u));
+  filter:drop-shadow(0 0 6px rgba(255,210,170,.4))}
+.characters{width:100%;height:100%;opacity:0;translate:0 calc(35*var(--u));filter:blur(6px);
+  transition:opacity 2.4s ease .7s,translate 2.4s ease .7s,filter 2.4s ease .7s}
+
+/* MODALS */
+dialog{margin:auto;width:min(420px,90vw);padding:2rem;text-align:center;color:var(--ivory);
+  background:var(--wine);border:3px double var(--gold);font:600 1.3rem var(--ui);box-shadow:0 0 60px #000}
+dialog::backdrop{background:rgba(10,0,4,.7);backdrop-filter:blur(3px)}
+dialog h2{font-family:var(--title);color:var(--gold);margin-bottom:1rem}
+dialog label{display:flex;justify-content:space-between;gap:1rem;margin:.6rem 0}
+dialog input{accent-color:var(--crimson)}
+dialog button{margin-top:1.2rem;padding:.3rem 1.6rem;font:inherit;color:var(--ivory);
+  background:var(--crimson);border:1px solid var(--gold);cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ===== BACKGROUND GRADE: castle turned into a moonlit crimson night ===== */
+.bg{filter:grayscale(1) contrast(1.25) brightness(.55) blur(1.5px)}
+.bg::after{background:radial-gradient(ellipse at 62% 30%,transparent,rgba(12,2,4,.85) 75%),#5a1420;mix-blend-mode:multiply}
+.moon,.fog,.grain{position:fixed;inset:0;pointer-events:none}
+.moon{background:radial-gradient(circle at 63% 24%,rgba(255,220,200,.2),rgba(150,35,50,.13) 14%,transparent 34%);mix-blend-mode:screen}
+.fog{inset:55% -30% 0;background:radial-gradient(ellipse at 30% 100%,rgba(190,130,135,.22),transparent 60%),radial-gradient(ellipse at 75% 100%,rgba(160,90,100,.2),transparent 55%);animation:fog 24s ease-in-out infinite alternate}
+@keyframes fog{to{transform:translateX(12%)}}
+.grain{opacity:.1;z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== PORTRAIT: scaled and moved left to give the daggers room ===== */
+.portrait{transform-origin:calc(718*var(--u)) calc(811*var(--u));transform:translate(calc(-120*var(--u)),calc(-31*var(--u))) scale(.82)}
+.disk{background:radial-gradient(circle at 40% 35%,#64202b,#270a10 68%);
+  box-shadow:inset 0 0 calc(60*var(--u)) rgba(255,160,160,.22),0 0 calc(130*var(--u)) rgba(0,0,0,.9)}
+.characters{filter:blur(6px);}
+.show-hero .characters{filter:saturate(.85) brightness(.93) drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+
+/* ===== MENU: each arm pivots on the circle centre ===== */
+#menu{position:absolute;inset:0;z-index:1;pointer-events:none}
+
+/* ===== HEADER TEXTS ===== */
+.stage p{text-align:center}
+.fade{opacity:0;transition:opacity 1.8s,translate 1.8s,filter 1.8s}
+.show-logo .fade{opacity:1}
+.logo{left:calc(1935*var(--u));width:calc(570*var(--u));top:calc(330*var(--u));filter:none;translate:0}
+.logo h1{font:400 calc(108*var(--u))/1.15 var(--title);text-transform:uppercase;color:#eadcc4;text-shadow:0 4px 20px #000}
+.logo h1 span{display:block;font-size:.66em;background:none;color:inherit}
+.tag{font:italic 500 calc(46*var(--u)) var(--ui);color:#c3a374;margin-top:calc(25*var(--u))}
+.quote{font:italic 500 calc(52*var(--u))/1.4 var(--ui)}
+.small,.kicker{text-transform:uppercase;letter-spacing:.3em;color:#b99a68;font-size:calc(23*var(--u))}
+.small{margin-top:calc(25*var(--u))}
+.rule{display:flex;align-items:center;gap:1em;margin:calc(40*var(--u)) 0;color:var(--gold);font-size:calc(46*var(--u))}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#a8864f,transparent)}
+.kicker{position:absolute;left:0;right:0;top:calc(105*var(--u));font-size:calc(31*var(--u))}
+.caption,.motto{position:absolute;font:italic 500 calc(34*var(--u)) var(--ui);color:#b59b78}
+.caption{left:calc(248*var(--u));width:calc(700*var(--u));top:calc(1275*var(--u))}
+.motto{left:calc(120*var(--u));bottom:calc(85*var(--u))}
+.extras{left:0;right:0;bottom:calc(80*var(--u));justify-content:center}
+.extras button{font-size:max(13px,calc(38*var(--u)));color:#c3a374}
+
+/* ===== SCREEN FRAME ===== */
+.border{position:absolute;inset:calc(40*var(--u));border:1px solid rgba(185,154,104,.5);pointer-events:none}
+.border::after{content:"";position:absolute;inset:calc(14*var(--u));border:1px solid rgba(185,154,104,.22)}
+.border i{position:absolute;display:grid;place-items:center;width:calc(70*var(--u));height:calc(70*var(--u));font:normal calc(58*var(--u)) serif;color:var(--gold);background:#16060a}
+.border i:nth-child(1){left:calc(-35*var(--u));top:calc(-35*var(--u))}
+.border i:nth-child(2){right:calc(-35*var(--u));top:calc(-35*var(--u))}
+.border i:nth-child(3){left:calc(-35*var(--u));bottom:calc(-35*var(--u))}
+.border i:nth-child(4){right:calc(-35*var(--u));bottom:calc(-35*var(--u))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== RESTORED: title and link positioning ===== */
+.logo{position:absolute;text-align:center}
+.extras{position:absolute;display:flex;gap:calc(60*var(--u));opacity:0;visibility:hidden;transition:opacity 1.2s 1s,visibility 0s 1s}
+.extras button{background:none;border:0;cursor:pointer;font-family:var(--ui);font-weight:600;text-shadow:0 2px 6px #000}
+.extras button:hover,.extras button:focus-visible{color:var(--gold);text-decoration:underline}
+
+/* ===== RESTORED: intro steps (classes added by script.js) ===== */
+.show-hero .disk,.show-hero .frame{opacity:1;scale:1}
+.show-hero .characters{opacity:1;translate:0}
+.show-menu .extras{opacity:1;visibility:visible}
+
+/* castle visibility */
+.bg{filter:saturate(.75) blur(1px)}
+.bg::after{mix-blend-mode:normal;background:radial-gradient(ellipse at 55% 40%,rgba(40,6,14,.35),rgba(10,1,4,.88) 85%)}
+.motto{left:auto;right:calc(120*var(--u))}
+
+/* ===== GRADIENT BACKGROUND (edit the three colours here) ===== */
+.bg{filter:none;background:radial-gradient(ellipse at 32% 52%,#6b1a2b 0%,#2b0913 45%,#0b0307 85%)}
+.bg::after,.moon,.fog{display:none}
+/* silver ring sits above the portraits */
+.frame{z-index:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+/* corner stars without boxes; border lines stop short of them */
+.border{border:0;--l:linear-gradient(rgba(185,154,104,.5),rgba(185,154,104,.5));--g:calc(100% - 100 * var(--u));
+  background:var(--l) 50% 0/var(--g) 1px,var(--l) 50% 100%/var(--g) 1px,var(--l) 0 50%/1px var(--g),var(--l) 100% 50%/1px var(--g);background-repeat:no-repeat}
+.border::after{display:none}
+.border i{background:none}
+
+/* ===== CIRCLE GLOW (light). Dark version: box-shadow:0 0 calc(130*var(--u)) calc(60*var(--u)) #000 */
+.disk{animation:glow 4.5s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 calc(70*var(--u)) calc(20*var(--u)) rgba(255,85,105,.4)}
+  to{box-shadow:0 0 calc(150*var(--u)) calc(45*var(--u)) rgba(255,130,120,.65)}}
+
+/* ===== CONSTELLATION MENU ===== */
+.sky{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sky .line{fill:none;stroke:#c9a86a;stroke-width:2.5;opacity:.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease var(--d)}
+.sky>path:not(.line),.sky .tw,.sky g{transition:opacity 1.5s 1s}
+.sky .tw{animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+#menu .sky{opacity:0;transition:opacity 1s}
+.show-menu #menu .sky{opacity:1}
+.show-menu .sky .line{stroke-dashoffset:0}
+.star{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--s)*var(--u));height:calc(var(--s)*var(--u));
+  translate:-50% -50%;background:none;border:0;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity 1s var(--d)}
+.show-menu .star{opacity:1}
+.star svg{width:100%;height:100%;filter:drop-shadow(0 0 8px #ffc46b);transition:scale .4s,filter .4s;animation:tw2 3.5s ease-in-out infinite}
+@keyframes tw2{50%{opacity:.75}}
+.star:hover svg,.star:focus-visible svg{scale:1.45;rotate:45deg;filter:drop-shadow(0 0 16px #ffd58a) drop-shadow(0 0 34px #ff9d6b)}
+.star{outline:0}
+.star .label{position:absolute;left:50%;top:100%;translate:-50% -8px;opacity:0;white-space:nowrap;pointer-events:none;
+  font:400 max(16px,calc(58*var(--u))) var(--title);color:#f6e4bd;text-shadow:0 0 12px #000,0 0 22px rgba(255,190,110,.6);transition:opacity .4s,translate .4s}
+.star:hover .label,.star:focus-visible .label{opacity:1;translate:-50% 8px}
+@media (hover:none){.star .label{opacity:1}} /* touch screens cannot hover */
+/* celestial circle */
+.disk{background:radial-gradient(circle at 72% 24%,#fff3 0 .5%,transparent .9%),radial-gradient(circle at 84% 52%,#fff4 0 .4%,transparent .8%),radial-gradient(circle at 58% 13%,#fff3 0 .4%,transparent .8%),radial-gradient(circle at 76% 72%,#fff3 0 .5%,transparent .9%),radial-gradient(circle at 60% 35%,#3b1b33,#12060f 70%)}
+@keyframes glow{from{box-shadow:0 0 calc(70*var(--u)) calc(15*var(--u)) rgba(230,180,100,.25)}to{box-shadow:0 0 calc(140*var(--u)) calc(40*var(--u)) rgba(240,190,110,.45)}}

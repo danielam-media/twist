@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TEXT: browser tab title -->
+  <title>The vampire knight</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <main class="scene">
+    <!-- BACKGROUND IMAGE: the room (swap assets/room.svg) -->
+    <img class="room" src="assets/room.svg" alt="A candlelit gothic hall with a staircase and a tall mirror">
+    <!-- MIRROR REFLECTION: same sprite, flipped and clipped to the glass -->
+    <div class="mirror" aria-hidden="true"><img src="assets/ravric.png" alt=""><span></span></div>
+    <!-- CHARACTER SPRITE: Ravric, the vampire hunter -->
+    <img class="ravric" src="assets/ravric.png" alt="Ravric, the vampire hunter">
+    <!-- TEXT: development notice -->
+    <p class="notice" role="status">Gameplay is currently in development</p>
+    <!-- LINK: back to the main menu -->
+    <a class="back" href="index.html">❮ Main menu</a>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

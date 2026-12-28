@@ -1,0 +1,22 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0307}
+body{font-family:'Cormorant Garamond',Georgia,serif;color:#f6e4bd}
+/* SCENE: fixed 16:9, positions below are % of the 1600x900 room */
+.scene{position:fixed;left:50%;top:50%;translate:-50% -50%;width:min(100vw,177.78vh);aspect-ratio:16/9;
+  container-type:size;opacity:0;transition:opacity 1.6s}
+.scene.ready{opacity:1}
+.room{width:100%;height:100%;display:block}
+/* MIRROR GLASS */
+.mirror{position:absolute;left:61.9%;top:36.7%;width:11.2%;height:43.3%;overflow:hidden;border-radius:50% 50% 0 0/26% 26% 0 0}
+.mirror img{position:absolute;width:88%;left:2%;bottom:7%;scale:-1 1;opacity:.7;filter:brightness(.7) saturate(.6) blur(.6px)}
+.mirror span{position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgba(220,235,255,.22) 45%,transparent 55%)}
+/* RAVRIC */
+.ravric{position:absolute;left:49%;bottom:5%;width:13%;filter:drop-shadow(0 .6cqw .5cqw rgba(0,0,0,.7))}
+.ravric,.mirror img{animation:breathe 3.6s ease-in-out infinite;transform-origin:bottom}
+@keyframes breathe{50%{transform:scaleY(1.018)}}
+/* NOTICE + LINK */
+.notice{position:absolute;left:50%;top:14%;translate:-50%;white-space:nowrap;padding:.5em 1.4em;
+  font:400 max(14px,2.3cqw) 'Cinzel Decorative',serif;background:rgba(18,5,10,.88);border:3px double #b98f4a;box-shadow:0 0 3cqw #000}
+.back{position:absolute;left:3%;bottom:4%;color:#f6e4bd;text-decoration:none;font-size:max(14px,1.8cqw);text-shadow:0 2px 6px #000}
+.back:hover,.back:focus-visible{color:#ffd58a;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

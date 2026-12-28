@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TEXT: browser tab title -->
+  <title>A Vow in Crimson</title>
+  <!-- FONTS: title (Cinzel Decorative) + UI (Cormorant Garamond) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- BACKGROUND: CSS gradient, colours in styles.css -->
+  <div class="bg"></div>
+  <!-- MOON GLOW, FOG, FILM GRAIN over the background -->
+  <div class="moon" aria-hidden="true"></div><div class="fog" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <!-- AMBIENT: petals and dust (drawn by script.js) -->
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <!-- AMBIENT: candlelight vignette -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- STAGE: fixed 16:9 area, same proportions as your 2576x1449 art -->
+  <main class="stage">
+
+    <!-- MENU BUTTONS -->
+    <nav id="menu" aria-label="Main menu" inert>
+      <!-- CONSTELLATION: lines and small stars (decorative) -->
+      <svg class="sky" viewBox="0 0 2576 1449" aria-hidden="true"><path class="line" pathLength="1" style="--d:0.0s" d="M1045 790L1185 610L1150 420L1285 250L1430 335L1650 240L1780 430L1620 520L1430 335"/><path class="line" pathLength="1" style="--d:0.2s" d="M1185 610L1370 790L1560 760L1620 520"/><path class="line" pathLength="1" style="--d:0.4s" d="M1560 760L1800 690L1760 960L1555 1010L1560 760"/><path class="line" pathLength="1" style="--d:0.6s" d="M1370 790L1320 1085L1555 1010"/><path class="line" pathLength="1" style="--d:0.8s" d="M1045 790L1140 940L1190 1220L1320 1085L1520 1235L1555 1010"/><path class="line" pathLength="1" style="--d:1.0s" d="M1150 420L1430 335"/><path class="line" pathLength="1" style="--d:1.2s" d="M1370 790L1140 940"/><path class="line" pathLength="1" style="--d:1.4s" d="M1780 430L1800 690"/><path d="M1150 402Q1150 420 1168 420Q1150 420 1150 438Q1150 420 1132 420Q1150 420 1150 402z" fill="#f6dfae"/><path d="M1285 226Q1285 250 1309 250Q1285 250 1285 274Q1285 250 1261 250Q1285 250 1285 226z" fill="#f6dfae"/><path d="M1650 222Q1650 240 1668 240Q1650 240 1650 258Q1650 240 1632 240Q1650 240 1650 222z" fill="#f6dfae"/><path d="M1780 412Q1780 430 1798 430Q1780 430 1780 448Q1780 430 1762 430Q1780 430 1780 412z" fill="#f6dfae"/><path d="M1620 506Q1620 520 1634 520Q1620 520 1620 534Q1620 520 1606 520Q1620 520 1620 506z" fill="#f6dfae"/><path d="M1370 776Q1370 790 1384 790Q1370 790 1370 804Q1370 790 1356 790Q1370 790 1370 776z" fill="#f6dfae"/><path d="M1800 666Q1800 690 1824 690Q1800 690 1800 714Q1800 690 1776 690Q1800 690 1800 666z" fill="#f6dfae"/><path d="M1760 946Q1760 960 1774 960Q1760 960 1760 974Q1760 960 1746 960Q1760 960 1760 946z" fill="#f6dfae"/><path d="M1555 992Q1555 1010 1573 1010Q1555 1010 1555 1028Q1555 1010 1537 1010Q1555 1010 1555 992z" fill="#f6dfae"/><path d="M1140 916Q1140 940 1164 940Q1140 940 1140 964Q1140 940 1116 940Q1140 940 1140 916z" fill="#f6dfae"/><path d="M1190 1202Q1190 1220 1208 1220Q1190 1220 1190 1238Q1190 1220 1172 1220Q1190 1220 1190 1202z" fill="#f6dfae"/><path d="M1520 1211Q1520 1235 1544 1235Q1520 1235 1520 1259Q1520 1235 1496 1235Q1520 1235 1520 1211z" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.3s" cx="1657" cy="283" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.5s" cx="1810" cy="1125" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.7s" cx="1262" cy="687" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.4s" cx="1608" cy="329" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.5s" cx="1854" cy="408" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.8s" cx="1319" cy="1063" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.1s" cx="1304" cy="1012" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.4s" cx="1134" cy="608" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.5s" cx="1511" cy="312" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.4s" cx="1232" cy="248" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.7s" cx="1204" cy="207" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.1s" cx="1292" cy="615" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.0s" cx="1175" cy="472" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.7s" cx="1602" cy="373" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.0s" cx="1292" cy="1060" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.6s" cx="1744" cy="391" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.3s" cx="1266" cy="284" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.1s" cx="1789" cy="505" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.1s" cx="1679" cy="270" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.5s" cx="1502" cy="684" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.4s" cx="1134" cy="949" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.1s" cx="1668" cy="377" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.4s" cx="1688" cy="948" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.8s" cx="1293" cy="237" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.2s" cx="1426" cy="201" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.4s" cx="1317" cy="1109" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.3s" cx="1180" cy="829" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.1s" cx="1619" cy="312" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.5s" cx="1663" cy="1077" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.4s" cx="1344" cy="335" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.6s" cx="1188" cy="1021" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.5s" cx="1663" cy="956" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.7s" cx="1265" cy="730" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.2s" cx="1266" cy="738" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.9s" cx="1711" cy="503" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.2s" cx="1551" cy="627" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.2s" cx="1105" cy="926" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.6s" cx="1665" cy="768" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.8s" cx="1855" cy="806" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.5s" cx="1520" cy="1124" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.8s" cx="1482" cy="546" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.9s" cx="1701" cy="1212" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.4s" cx="1139" cy="766" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.5s" cx="1734" cy="372" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.1s" cx="1317" cy="226" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.7s" cx="1557" cy="995" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.7s" cx="1583" cy="737" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.3s" cx="1756" cy="258" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-4.0s" cx="1536" cy="832" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.1s" cx="1747" cy="334" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.3s" cx="1397" cy="331" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.9s" cx="1230" cy="411" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.8s" cx="1554" cy="323" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.6s" cx="1834" cy="308" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.4s" cx="1472" cy="698" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.9s" cx="1837" cy="1215" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.1s" cx="1701" cy="373" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.2s" cx="1509" cy="1032" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.3s" cx="1283" cy="269" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.0s" cx="1176" cy="332" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.4s" cx="1571" cy="1172" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.8s" cx="1167" cy="883" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.1s" cx="1098" cy="1149" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.4s" cx="1485" cy="1179" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.4s" cx="1447" cy="673" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.1s" cx="1286" cy="652" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.4s" cx="1212" cy="352" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.9s" cx="1471" cy="412" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.1s" cx="1731" cy="1269" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.5s" cx="1739" cy="366" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.0s" cx="1620" cy="604" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.8s" cx="1715" cy="245" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.1s" cx="1517" cy="318" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.9s" cx="1412" cy="651" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.2s" cx="1371" cy="470" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.2s" cx="1281" cy="923" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.7s" cx="1399" cy="393" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.3s" cx="1343" cy="1053" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.3s" cx="1666" cy="910" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.7s" cx="1170" cy="766" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.8s" cx="1715" cy="1133" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.5s" cx="1427" cy="1023" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-1.3s" cx="1264" cy="850" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.1s" cx="1306" cy="946" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.6s" cx="1730" cy="375" r="3" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.9s" cx="1711" cy="988" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.8s" cx="1433" cy="355" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-2.7s" cx="1521" cy="1163" r="2" fill="#f6dfae"/><circle class="tw" style="animation-delay:-3.5s" cx="1421" cy="1252" r="4" fill="#f6dfae"/><circle class="tw" style="animation-delay:-0.4s" cx="1824" cy="206" r="3" fill="#f6dfae"/><g fill="none" stroke="#c9a86a" opacity=".18" stroke-width="2"><path d="M1120 250Q1900 420 1650 1260"/><path d="M1090 1150Q1560 820 1840 330" stroke-dasharray="4 14"/></g></svg>
+      <!-- STAR BUTTON: Settings (--x/--y = position, --s = size) -->
+      <button class="star" data-action="settings" style="--x:1430;--y:335;--s:110;--d:0.6s"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0 -46Q0 0 46 0Q0 0 0 46Q0 0 -46 0Q0 0 0 -46z" fill="#ffe9bd"/><circle r="24" fill="none" stroke="#c9a86a"/></svg><span class="label">Settings</span></button>
+      <!-- STAR BUTTON: Story (--x/--y = position, --s = size) -->
+      <button class="star" data-action="story" style="--x:1185;--y:610;--s:110;--d:0.9s"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0 -46Q0 0 46 0Q0 0 0 46Q0 0 -46 0Q0 0 0 -46z" fill="#ffe9bd"/><circle r="24" fill="none" stroke="#c9a86a"/></svg><span class="label">Story</span></button>
+      <!-- STAR BUTTON: Play Game (--x/--y = position, --s = size) -->
+      <button class="star main" data-action="play" style="--x:1560;--y:760;--s:150;--d:1.2s"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0 -46Q0 0 46 0Q0 0 0 46Q0 0 -46 0Q0 0 0 -46z" fill="#ffe9bd"/><circle r="24" fill="none" stroke="#c9a86a"/></svg><span class="label">Play Game</span></button>
+      <!-- STAR BUTTON: Characters (--x/--y = position, --s = size) -->
+      <button class="star" data-action="characters" style="--x:1320;--y:1085;--s:110;--d:1.5s"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0 -46Q0 0 46 0Q0 0 0 46Q0 0 -46 0Q0 0 0 -46z" fill="#ffe9bd"/><circle r="24" fill="none" stroke="#c9a86a"/></svg><span class="label">Characters</span></button>
+    </nav>
+
+    <!-- PORTRAIT: circle, frame and characters move together -->
+    <div class="portrait layer" aria-hidden="true">
+      <!-- CIRCLE BACKING: pink crescent, drawn in CSS -->
+      <div class="disk"></div>
+      <!-- FRAME IMAGE: swap assets/circle-celestial.svg -->
+      <img class="frame" src="assets/circle-celestial.svg" alt="">
+      <!-- CHARACTERS IMAGE: swap assets/characters.png (full 16:9 canvas, transparent) -->
+      <img class="characters layer" src="assets/characters.png" alt="">
+    </div>
+
+    <!-- LOGO: swap the <h1> for <img src="assets/logo.png" alt="A Vow in Crimson"> when ready -->
+    <header class="logo fade">
+      <div class="rule">✧</div>
+      <!-- TEXT: game title -->
+      <h1><span>The vampire</span>knight</h1>
+      <!-- TEXT: tagline -->
+      <p class="tag">Can you hunt a vampire?</p>
+      <div class="rule">❧</div>
+      <!-- TEXT: instructions -->
+      <p class="small">You are Ravric, a vampire hunter, and your next mission awaits. Solve puzzles and survive fights to kill the mighty Casimir.</p>
+    </header>
+    <!-- TEXT: top header -->
+    <p class="kicker fade">A bloody scary adventure</p>
+    <!-- SCREEN FRAME: gold border with corner stars (CSS) -->
+    <div class="border" aria-hidden="true"><i>✧</i><i>✧</i><i>✧</i><i>✧</i></div>
+
+    <!-- SECONDARY LINKS (not in your sketch; delete if unwanted) -->
+    <div class="extras">
+      <!-- LINK: Credits -->
+      <button data-action="credits">Credits</button>
+    </div>
+  </main>
+
+  <!-- MODAL: Settings -->
+  <dialog id="dlg-settings">
+    <form method="dialog">
+      <h2>Settings</h2>
+      <!-- SETTING: music volume -->
+      <label>Music <input type="range" id="musicVol" value="60"></label>
+      <!-- SETTING: sound effects volume -->
+      <label>Effects <input type="range" id="sfxVol" value="70"></label>
+      <button>Close</button>
+    </form>
+  </dialog>
+
+  <!-- MODAL: Credits -->
+  <dialog id="dlg-credits">
+    <form method="dialog">
+      <h2>Credits</h2>
+      <!-- TEXT: credits -->
+      <p>Art, design and story by Daniella Mohnachev. Claude AI was used to help with the game code.</p>
+      <button>Close</button>
+    </form>
+  </dialog>
+
+  <!-- MODAL: shared placeholder (Play, Story, Characters, Continue) -->
+  <dialog id="dlg-info">
+    <form method="dialog">
+      <h2 id="infoTitle"></h2>
+      <p id="infoText"></p>
+      <button>Close</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
